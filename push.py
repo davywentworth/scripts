@@ -1,10 +1,10 @@
-#!/usr/bin/python
-import commands
-
-current_project = commands.getoutput("basename `git rev-parse --show-toplevel`").replace('core', 'web')
-branch = commands.getoutput("git symbolic-ref -q HEAD")
+#!/Users/davywentworth/.asdf/shims/python
+import subprocess
+import os
+current_project = subprocess.getoutput("basename `git rev-parse --show-toplevel`")
+branch = subprocess.getoutput("git symbolic-ref -q HEAD")
 branch = branch.split("/")[-1]
+remote = "davywentwortht2it/"+branch
+print("Pushing "+branch+" to origin...")
 
-print "Pushing "+branch+" to fork..."
-
-print commands.getoutput("git push fork "+branch+":"+branch +" -f; open https://github.com/davywentworth/"+current_project+"/compare/thanx:dev...davywentworth:"+branch)
+print(subprocess.getoutput("git push origin "+branch+":"+remote+" -f; open https://va.ghe.com/software/"+current_project+"/compare/"+os.environ["GIT_UPSTREAM"]+"..."+remote))
